@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leave Management - Admin Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="screen active">
+            <div class="login-card">
+                <h1>Admin Dashboard</h1>
+                <form id="loginForm">
+                    <input type="email" id="loginEmail" placeholder="Email" required>
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                    <button type="submit">Login</button>
+                </form>
+                <p class="hint">Demo: john.manager@company.com / password123</p>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminScreen" class="screen">
+            <div class="sidebar">
+                <h2>Leave Management</h2>
+                <nav>
+                    <a href="#" class="nav-item active" data-view="pending">Pending Requests</a>
+                    <a href="#" class="nav-item" data-view="employees">Employees</a>
+                    <a href="#" class="nav-item" data-view="reports">Reports</a>
+                </nav>
+                <button class="logout-btn" onclick="logout()">Logout</button>
+            </div>
+
+            <div class="main-content">
+                <!-- Pending Requests View -->
+                <div id="pendingView" class="view active">
+                    <div class="view-header">
+                        <h2>Pending Leave Requests</h2>
+                        <span id="pendingCount" class="badge">0</span>
+                    </div>
+                    <div id="pendingRequests" class="requests-container"></div>
+                </div>
+
+                <!-- Employees View -->
+                <div id="employeesView" class="view">
+                    <div class="view-header">
+                        <h2>Employee Management</h2>
+                        <button class="btn-primary" onclick="showAddEmployeeForm()">Add Employee</button>
+                    </div>
+                    <div id="employeesList" class="employees-container"></div>
+                </div>
+
+                <!-- Reports View -->
+                <div id="reportsView" class="view">
+                    <div class="view-header">
+                        <h2>Leave Reports</h2>
+                    </div>
+                    <div class="reports-container">
+                        <div class="report-card">
+                            <h3>Leave Usage by Type</h3>
+                            <div id="leaveByType"></div>
+                        </div>
+                        <div class="report-card">
+                            <h3>Leave Usage by Department</h3>
+                            <div id="leaveByDepartment"></div>
+                        </div>
+                        <div class="report-card">
+                            <h3>Low Balance Employees</h3>
+                            <div id="lowBalanceEmployees"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
